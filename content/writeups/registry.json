@@ -1878,5 +1878,142 @@
         "sensitiveReviewed": true
       }
     ]
+  },
+  {
+    "slug": "htb-cross-site-scripting",
+    "platform": "HTB",
+    "unitType": "module",
+    "unitId": "103",
+    "title": "Cross-Site Scripting (XSS)",
+    "category": "Web Application Security",
+    "summary": "Stored, reflected and DOM XSS, parameter discovery, credential phishing with an injected login form, and session hijacking through blind XSS, ending with a WordPress skills assessment.",
+    "documentationStatus": "Hands-on practice; 12 verified lab screenshots across Reflected/DOM XSS, Discovery, Phishing, Session Hijacking, and Assessment",
+    "evidenceStatus": "verified",
+    "difficulty": null,
+    "date": "2026-11-25",
+    "source": "https://academy.hackthebox.com/app/module/103",
+    "tags": [
+      "xss",
+      "stored-xss",
+      "reflected-xss",
+      "dom-xss",
+      "blind-xss",
+      "phishing",
+      "session-hijacking",
+      "wordpress"
+    ],
+    "publication": {
+      "approved": false
+    },
+    "evidence": [
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/02-stored-xss/storage-cookie-flags.png",
+        "section": "02-stored-xss",
+        "alt": "Firefox Storage panel on the 2Do application showing one cookie named \"cookie\" with HttpOnly false, Secure false, SameSite None, path \"/\" and session expiry; the value is blacked out",
+        "caption": "Figure 1 — The 2Do application's cookie in the Storage panel. The value is redacted.",
+        "sha256": "087da95cf761769f351941f50eeeeded09bc2de221886db7023980db240e64e6",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/03-reflected-xss/alert-document-cookie.png",
+        "section": "03-reflected-xss",
+        "alt": "Firefox on the 2Do application at index.php?task=<script>alert(document.cookie)</script> with an alert dialog; the alert text is blacked out",
+        "caption": "Figure 2 — Reflected XSS: the task parameter executes and the alert shows document.cookie. The cookie value is redacted.",
+        "sha256": "d05f6e9ae6167a34af135211db8bfd9af1e7b28a4a30e75279a055b241009e0b",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/04-dom-xss/img-onerror-alert-cookie.png",
+        "section": "04-dom-xss",
+        "alt": "Firefox on the 2Do application at /#task=<img src=\"\" onerror=alert(document.cookie)> with an alert dialog; the alert text is blacked out",
+        "caption": "Figure 3 — DOM XSS through the URL fragment using an onerror handler. The cookie value is redacted.",
+        "sha256": "eba373ccfc4c67ba0da3d56d5d641a2d5fecc8c44157a685e284002ec1d680e5",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/05-xss-discovery/email-parameter-alert.png",
+        "section": "05-xss-discovery",
+        "alt": "Firefox showing an alert dialog with the text 1 on a page whose URL has fullname=test, username=test, password=test and email=<script>alert(1)</script>",
+        "caption": "Figure 4 — The payload placed in email executes; the other parameters are plain test.",
+        "sha256": "23ab703ca46505031710535627aca71bda6a07f20582d1e3c1d7f7c5961bacc6",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/07-phishing/img-tag-breakout-alert.png",
+        "section": "07-phishing",
+        "alt": "Firefox on /phishing/index.php with url='><script>alert(1)</script> showing an alert dialog containing 1",
+        "caption": "Figure 5 — The url parameter breaks out of the img tag and the script runs.",
+        "sha256": "79d3571f8f760ce6c71c05faf3c4d74f4b21015b6e22eabb2b676a36d043b4c0",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/07-phishing/nc-port-80-in-use.png",
+        "section": "07-phishing",
+        "alt": "Terminal showing ip a show tun0 output followed by the error \"nc: Address already in use\" when starting nc on port 80",
+        "caption": "Figure 6 — nc on port 80 fails with 'Address already in use'.",
+        "sha256": "8264b186d05c21fca2d27ea02165659dc4b633b9ad3c7e17e6b2d7582ede7fb1",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/07-phishing/fake-login-form-listener-test.png",
+        "section": "07-phishing",
+        "alt": "Firefox showing the injected \"Please login to continue\" form with a username and password field next to a terminal where nc received GET /?username=test&password=test&submit=Login",
+        "caption": "Figure 7 — The injected form is displayed and the listener receives GET /?username=test&password=test&submit=Login.",
+        "sha256": "8adb6834e54f02b0ab1f91835a672f53c9a15c31ad4d408fbfe1cd047d6fb3f3",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/07-phishing/send-php-victim-request.png",
+        "section": "07-phishing",
+        "alt": "send.php page showing \"Issue in sending URL!\" next to a terminal where nc received GET /?username=admin&password=<redacted>&submit=Login from the target host with User-Agent HTBXSS/1.0",
+        "caption": "Figure 8 — The victim's credentials arrive on the listener even though send.php shows an error. The password is redacted.",
+        "sha256": "ef5af07c7d205f637261b5f8b795473217af937a07cc3b2c153f163cca654016",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/07-phishing/admin-login-result.png",
+        "section": "07-phishing",
+        "alt": "Phishing lab login.php after authentication, showing a Logout button and a blacked-out flag",
+        "caption": "Figure 9 — Authenticated at /phishing/login.php with the captured credentials. Flag redacted.",
+        "sha256": "43fce096624a95495b94223114a443f96932135d3bc784249b09b4be6fb9cf96",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/08-session-hijacking/blind-xss-callback-log.png",
+        "section": "08-session-hijacking",
+        "alt": "Browser showing the registration confirmation message next to a terminal running python3 -m http.server; the log shows a GET for a label path followed by GET /?c=cookie=<redacted>",
+        "caption": "Figure 10 — Blind XSS callback: the label request and then the exfiltrated cookie. The cookie value and an earlier password line are redacted.",
+        "sha256": "d184d469e9506accce7dbb939158b34fbb57b3b3d4a53ee0d048bca87441143e",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/08-session-hijacking/admin-session-result.png",
+        "section": "08-session-hijacking",
+        "alt": "hijacking/login.php showing \"Welcome Back Admin\" and a Logout button with the flag blacked out",
+        "caption": "Figure 11 — Administrator session established by replaying the stolen cookie. Flag redacted.",
+        "sha256": "a10f0485584bd6c7b36773c361dd27831e314221392fbed4c704f138ef6a6804",
+        "verified": true,
+        "sensitiveReviewed": true
+      },
+      {
+        "src": "/writeups/evidence/htb-cross-site-scripting/10-skills-assessment/website-field-payload-and-callback.png",
+        "section": "10-skills-assessment",
+        "alt": "WordPress comment form with the Website field containing the script payload, next to a terminal where the web server log shows GET /website followed by GET /?c= with a cookie string; the flag value is blacked out",
+        "caption": "Figure 12 — Website field payload and the resulting callback. The flag value is redacted.",
+        "sha256": "e1cc06e04439804de97cdd9798e7490417114615950a3e582b515dd8a31a4f2b",
+        "verified": true,
+        "sensitiveReviewed": true
+      }
+    ]
   }
 ]

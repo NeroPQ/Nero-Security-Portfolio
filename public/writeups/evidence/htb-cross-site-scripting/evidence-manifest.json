@@ -1,0 +1,62 @@
+[
+  {
+    "alias": "02-stored-xss/storage-cookie-flags.png",
+    "size": 340338,
+    "sha256": "087da95cf761769f351941f50eeeeded09bc2de221886db7023980db240e64e6"
+  },
+  {
+    "alias": "03-reflected-xss/alert-document-cookie.png",
+    "size": 197511,
+    "sha256": "d05f6e9ae6167a34af135211db8bfd9af1e7b28a4a30e75279a055b241009e0b"
+  },
+  {
+    "alias": "04-dom-xss/img-onerror-alert-cookie.png",
+    "size": 283557,
+    "sha256": "eba373ccfc4c67ba0da3d56d5d641a2d5fecc8c44157a685e284002ec1d680e5"
+  },
+  {
+    "alias": "05-xss-discovery/email-parameter-alert.png",
+    "size": 92388,
+    "sha256": "23ab703ca46505031710535627aca71bda6a07f20582d1e3c1d7f7c5961bacc6"
+  },
+  {
+    "alias": "07-phishing/admin-login-result.png",
+    "size": 109628,
+    "sha256": "43fce096624a95495b94223114a443f96932135d3bc784249b09b4be6fb9cf96"
+  },
+  {
+    "alias": "07-phishing/fake-login-form-listener-test.png",
+    "size": 644335,
+    "sha256": "8adb6834e54f02b0ab1f91835a672f53c9a15c31ad4d408fbfe1cd047d6fb3f3"
+  },
+  {
+    "alias": "07-phishing/img-tag-breakout-alert.png",
+    "size": 436014,
+    "sha256": "79d3571f8f760ce6c71c05faf3c4d74f4b21015b6e22eabb2b676a36d043b4c0"
+  },
+  {
+    "alias": "07-phishing/nc-port-80-in-use.png",
+    "size": 822551,
+    "sha256": "8264b186d05c21fca2d27ea02165659dc4b633b9ad3c7e17e6b2d7582ede7fb1"
+  },
+  {
+    "alias": "07-phishing/send-php-victim-request.png",
+    "size": 424892,
+    "sha256": "ef5af07c7d205f637261b5f8b795473217af937a07cc3b2c153f163cca654016"
+  },
+  {
+    "alias": "08-session-hijacking/admin-session-result.png",
+    "size": 88250,
+    "sha256": "a10f0485584bd6c7b36773c361dd27831e314221392fbed4c704f138ef6a6804"
+  },
+  {
+    "alias": "08-session-hijacking/blind-xss-callback-log.png",
+    "size": 876433,
+    "sha256": "d184d469e9506accce7dbb939158b34fbb57b3b3d4a53ee0d048bca87441143e"
+  },
+  {
+    "alias": "10-skills-assessment/website-field-payload-and-callback.png",
+    "size": 527427,
+    "sha256": "e1cc06e04439804de97cdd9798e7490417114615950a3e582b515dd8a31a4f2b"
+  }
+]
