@@ -6,22 +6,22 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
-const slug = z.string().regex(/^(htb|thm)-[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const slug = z.string().regex(/^(htb|thm|psa)-[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const nonempty = z.string().trim().min(1);
 const documentedDate = z.string().regex(/^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/)
   .or(z.iso.date());
 const webUrl = z.url({ protocol: /^https?$/ });
 export const reportSchema = z.object({
   slug,
-  platform: z.enum(['HTB', 'THM']),
-  unitType: z.enum(['module', 'room', 'path-overview']),
+  platform: z.enum(['HTB', 'THM', 'PSA']),
+  unitType: z.enum(['module', 'room', 'path-overview', 'topic']),
   unitId: nonempty,
   title: nonempty,
   category: nonempty,
   summary: nonempty,
   documentationStatus: nonempty,
   evidenceStatus: z.enum(['pending', 'verified', 'not-required']),
-  difficulty: z.enum(['Fundamental', 'Easy', 'Medium', 'Hard', 'Insane']).nullable(),
+  difficulty: z.enum(['Fundamental', 'Easy', 'Medium', 'Hard', 'Insane', 'Apprentice', 'Practitioner', 'Expert', 'Apprentice–Practitioner', 'Practitioner–Expert', 'Apprentice–Expert']).nullable(),
   date: documentedDate,
   dateVerification: z.enum(['source-reported', 'verified']).optional(),
   dateReference: nonempty.optional(),
@@ -47,7 +47,8 @@ export const reportSchema = z.object({
     ctx.addIssue({ code: 'custom', message: 'A verified source date requires a reference to the original dated evidence' });
   }
   if ((r.platform === 'HTB' && r.unitType !== 'module') ||
-      (r.platform === 'THM' && r.unitType === 'module') ||
+      (r.platform === 'THM' && !['room', 'path-overview'].includes(r.unitType)) ||
+      (r.platform === 'PSA' && r.unitType !== 'topic') ||
       !r.slug.startsWith(r.platform.toLowerCase() + '-')) {
     ctx.addIssue({ code: 'custom', message: 'Platform, unit type and slug must agree' });
   }

@@ -164,6 +164,8 @@ test('future workflow updates a section idempotently and resolves existing modul
     assert.equal(JSON.parse(fs.readFileSync(path.join(temp, 'content/writeups/registry.json'))).length, fixture.length);
     run(['new', '--platform', 'THM', '--unit-id', 'test-room', '--slug', 'thm-test-room', '--title', 'Test room', '--source', 'https://tryhackme.com/room/test-room']);
     assert.equal(JSON.parse(fs.readFileSync(path.join(temp, 'content/writeups/registry.json'))).length, fixture.length + 1);
+    run(['new', '--platform', 'PSA', '--unit-id', 'test-topic', '--slug', 'psa-test-topic', '--title', 'Test topic', '--source', 'https://portswigger.net/web-security/test']);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(temp, 'content/writeups/registry.json'))).length, fixture.length + 2);
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
 
@@ -176,12 +178,14 @@ test('heading text and anchors preserve decoded punctuation, entities and inline
   assert.equal(r.headings[2].text, 'Use tool with care');
 });
 
-test('metadata validates partial and full dates and platform URLs without inventing precision', () => {
+test('metadata validates partial and full dates, platform topic rules and URLs without inventing precision', () => {
   for (const date of ['2026', '2026-10', '2026-10-30']) assert.ok(reportSchema.safeParse({ ...registry[0], date }).success);
   for (const date of ['October 2026', '2026-13', '2026-02-30']) assert.ok(!reportSchema.safeParse({ ...registry[0], date }).success);
   assert.ok(!reportSchema.safeParse({ ...registry[0], source: 'about:blank' }).success);
   assert.ok(!reportSchema.safeParse({ ...registry[0], dateVerification: 'verified', dateReference: undefined }).success);
   assert.ok(reportSchema.safeParse({ ...registry[0], dateVerification: 'verified', dateReference: 'Original dated transcript retained privately: lab-2026-10-30.txt' }).success);
+  assert.ok(reportSchema.safeParse({ ...registry[0], slug: 'psa-sample', platform: 'PSA', unitType: 'topic', difficulty: 'Apprentice–Practitioner' }).success);
+  assert.ok(!reportSchema.safeParse({ ...registry[0], slug: 'psa-sample', platform: 'PSA', unitType: 'module' }).success);
   assert.throws(() => renderReport('## Links\n\n[Invalid format](data:text/plain,example)\n'), /Unsupported Markdown link protocol/);
 });
 

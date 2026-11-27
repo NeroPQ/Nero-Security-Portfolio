@@ -2015,5 +2015,32 @@
         "sensitiveReviewed": true
       }
     ]
+  },
+  {
+    "slug": "psa-sql-injection",
+    "platform": "PSA",
+    "unitType": "topic",
+    "unitId": "sql-injection",
+    "title": "SQL Injection — 18 Web Security Academy Labs",
+    "category": "Web Application Security",
+    "summary": "Full SQL injection learning path: in-band, UNION, blind (boolean/error/time), out-of-band via Burp Collaborator, and WAF bypass with XML encoding — 18/18 labs solved.",
+    "documentationStatus": "18 / 18 labs solved (2 Apprentice, 16 Practitioner)",
+    "evidenceStatus": "pending",
+    "difficulty": "Apprentice–Practitioner",
+    "date": "2026-11-27",
+    "source": "https://portswigger.net/web-security/sql-injection",
+    "tags": [
+      "sqli",
+      "burp-suite",
+      "blind-sqli",
+      "oast",
+      "oracle",
+      "postgresql",
+      "waf-bypass"
+    ],
+    "publication": {
+      "approved": false
+    },
+    "evidence": []
   }
 ]

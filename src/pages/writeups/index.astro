@@ -5,14 +5,14 @@ import { writeups, localReview } from '../../data/writeups.mjs';
 import { sidebarMarkup } from '../../data/render.mjs';
 ---
 
-<Base title="Write-ups | Nero Security" description="HTB Academy module journals and TryHackMe room reports, with technical walkthroughs and clearly documented evidence limitations.">
+<Base title="Write-ups | Nero Security" description="HTB Academy module journals, TryHackMe room reports, and PortSwigger Web Security Academy topic walkthroughs, with technical methodologies and documented evidence status.">
   {localReview && <meta slot="head" name="robots" content="noindex,nofollow" />}
   <div class="page-shell two-column" data-writeups-index>
     <div class="content-column">
       <section class="feed-section inner-intro wu-index-header">
         <div class="eyebrow">PLATFORM LAB JOURNAL</div>
         <h1>Write-ups.</h1>
-        <p>Technical walkthroughs and learning notes from Hack The Box Academy and TryHackMe. Explore CVE case studies in <a href="/research/">Research</a>.</p>
+        <p>Technical walkthroughs and learning notes from Hack The Box Academy, TryHackMe, and PortSwigger Academy. Explore CVE case studies in <a href="/research/">Research</a>.</p>
         {localReview && <p class="wu-draft-notice">Local review — includes drafts with Evidence Pending.</p>}
       </section>
       <section class="feed-section">
@@ -24,6 +24,7 @@ import { sidebarMarkup } from '../../data/render.mjs';
             <button type="button" data-writeup-filter="ALL" aria-controls="writeup-grid" aria-pressed="true">All ({writeups.length})</button>
             <button type="button" data-writeup-filter="HTB" aria-controls="writeup-grid" aria-pressed="false">HTB Academy ({writeups.filter(w => w.platform === 'HTB').length})</button>
             <button type="button" data-writeup-filter="THM" aria-controls="writeup-grid" aria-pressed="false">TryHackMe ({writeups.filter(w => w.platform === 'THM').length})</button>
+            <button type="button" data-writeup-filter="PSA" aria-controls="writeup-grid" aria-pressed="false">PortSwigger ({writeups.filter(w => w.platform === 'PSA').length})</button>
           </div>
           <button class="wu-reset" type="button" data-writeup-reset hidden>Clear filters</button>
         </div>}

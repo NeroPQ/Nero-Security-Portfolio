@@ -127,6 +127,9 @@
 .wu-card[data-wu-platform="THM"] {
   border-top: 3px solid #f43f5e;
 }
+.wu-card[data-wu-platform="PSA"] {
+  border-top: 3px solid #f97316;
+}
 .wu-card[hidden] { display: none !important; }
 .wu-card:hover {
   background-color: var(--card-hover);
@@ -159,6 +162,11 @@
   color: #bef264;
   background-color: rgba(132, 204, 22, 0.14);
   border: 1px solid rgba(132, 204, 22, 0.4);
+}
+.wu-platform.psa {
+  color: #fdba74;
+  background-color: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.42);
 }
 .wu-card h3 {
   font-family: var(--font-display, sans-serif);

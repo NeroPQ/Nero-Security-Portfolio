@@ -11,7 +11,7 @@ function initWriteupsPage() {
     const empty = index.querySelector<HTMLElement>('[data-writeup-empty]');
     const reset = index.querySelector<HTMLButtonElement>('[data-writeup-reset]');
     const url = new URL(location.href);
-    let platform = ['HTB', 'THM'].includes(url.searchParams.get('platform') || '') ? url.searchParams.get('platform')! : 'ALL';
+    let platform = ['HTB', 'THM', 'PSA'].includes(url.searchParams.get('platform') || '') ? url.searchParams.get('platform')! : 'ALL';
     if (search) search.value = (url.searchParams.get('q') || '').slice(0, search.maxLength);
 
     function update() {

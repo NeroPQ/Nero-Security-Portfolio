@@ -40,7 +40,7 @@ if (command === 'resolve') {
   } else {
     const entry = reportSchema.parse({
       slug: values.slug, platform: values.platform, unitId: values['unit-id'],
-      unitType: values.platform === 'HTB' ? 'module' : 'room', title: values.title,
+      unitType: values.platform === 'HTB' ? 'module' : values.platform === 'PSA' ? 'topic' : 'room', title: values.title,
       category: 'Learning Notes', summary: 'Work in progress; documented findings will be added as they are verified.',
       documentationStatus: 'Learning notes; completion not verified', evidenceStatus: 'pending',
       difficulty: null, date: new Date().toISOString().slice(0, 10), source: values.source,
@@ -93,7 +93,7 @@ if (command === 'resolve') {
 } else {
   console.log(`Usage: npm run writeups -- <command>
   resolve <slug>
-  new --platform HTB|THM --unit-id ID --slug SLUG --title TITLE --source URL
+  new --platform HTB|THM|PSA --unit-id ID --slug SLUG --title TITLE --source URL
   section <slug> --heading "Exact heading" --file section.md [--append]
   approve <slug> --reviewer NAME --date YYYY-MM-DD
   revoke <slug>
